@@ -1,7 +1,5 @@
 ﻿using Biblioteca.Models;
-using System;
-using System.Reflection.Metadata.Ecma335;
-using System.Runtime.CompilerServices;
+using Biblioteca1.Services;
 
 namespace Program
 {
@@ -9,24 +7,57 @@ namespace Program
     {
         static void Main(string[] args)
         {
-            List<Pessoa> pessoas = new List<Pessoa>();
-       
+            Console.WriteLine("--- SISTEMA DE BIBLIOTECA INICIADO ---");
 
-            pessoas.Add(new Aluno("Misael", "ADS"));
-            pessoas.Add(new Funcionario("Marina", "Psicologa"));
-            pessoas.Add(new Aluno("Ana", "Medicina"));
-            pessoas.Add(new Funcionario("Hanna", "Biomedica"));
-            pessoas.Add(new Aluno("Larissa", "Estetica"));
-            pessoas.Add(new Funcionario("Luca", "Direito"));
             
+            Biblioteca1.Services.Biblioteca sistema = new Biblioteca1.Services.Biblioteca();
 
-            foreach ( Pessoa pessoa in pessoas)
+            
+            Aluno aluno = new Aluno("Misael", "ADS");
+            Livro livro1 = new Livro("Clean Code", "Robert Martin");
+            Livro livro2 = new Livro("Arquitetura Limpa", "Robert Martin");
+            Livro livro3 = new Livro("Teste", "Teste");
+            Livro livro4 = new Livro("Teste2", "Teste2");
+
+
+            sistema.CadastrarPessoa(aluno);
+            sistema.CadastrarLivro(livro1);
+            sistema.CadastrarLivro(livro2);
+            sistema.CadastrarLivro(livro3);
+            sistema.CadastrarLivro(livro4);
+
+            Console.WriteLine(); 
+
+            
+            Console.WriteLine("Tentativa 1: Pegando Clean Code...");
+            sistema.RealizarEmprestimo(aluno, "Clean Code");
+
+            
+            Console.WriteLine("\nTentativa 2: Pegando Clean Code de novo...");
+            sistema.RealizarEmprestimo(aluno, "Clean Code");
+
+            
+            Console.WriteLine("\nTentativa 3: Pegando Arquitetura Limpa...");
+            sistema.RealizarEmprestimo(aluno, "Arquitetura Limpa");
+
+            Console.WriteLine("\nTentativa 3: Pegando Teste...");
+            sistema.RealizarEmprestimo(aluno, "Teste");
+
+            Console.WriteLine("\nTentativa 3: Pegando Teste2...");
+            sistema.RealizarEmprestimo(aluno, "Teste2");
+
+
+            Console.WriteLine($"\n--- Mochila do {aluno.Nome} ---");
+            Console.WriteLine($"Livros na mão: {aluno.livrosEmprestados.Count}");
+            foreach (var livro in aluno.livrosEmprestados)
             {
-                Console.WriteLine($"Nome: {pessoa.Nome}, Tipo: {pessoa.Tipo}, Limite: {pessoa.LimiteDeEmprestimo()}");
+                Console.WriteLine($"- {livro.Titulo}");
+
+
             }
 
+            Console.ReadLine();
 
-            
         }
 
     }
